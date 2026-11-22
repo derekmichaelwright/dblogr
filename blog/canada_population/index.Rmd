@@ -721,7 +721,7 @@ ggsave("canada_population_3_09.png", mp, width = 6, height = 4)
 ## Plotting Function
 
 ```{r class.source = "fold-show"}
-gg_GenderRatio_plot <- function(myArea = "Saskatchewan", myYears = 2019) {
+gg_GenderRatio_years <- function(myArea = "Saskatchewan", myYears = 2019) {
   # Prep data
   xx <- d2 %>% 
     filter(Area %in% myArea, Year %in% myYears, 
@@ -750,7 +750,7 @@ gg_GenderRatio_plot <- function(myArea = "Saskatchewan", myYears = 2019) {
 ![](canada_population_4_01.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Canada", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Canada", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_01.png", mp, width = 10, height = 4)
 ```
 
@@ -761,7 +761,7 @@ ggsave("canada_population_4_01.png", mp, width = 10, height = 4)
 ![](canada_population_4_02.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "British Columbia", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "British Columbia", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_02.png", mp, width = 10, height = 4)
 ```
 
@@ -772,7 +772,7 @@ ggsave("canada_population_4_02.png", mp, width = 10, height = 4)
 ![](canada_population_4_03.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Alberta", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Alberta", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_03.png", mp, width = 10, height = 4)
 ```
 
@@ -783,7 +783,7 @@ ggsave("canada_population_4_03.png", mp, width = 10, height = 4)
 ![](canada_population_4_04.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Saskatchewan", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Saskatchewan", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_04.png", mp, width = 10, height = 4)
 ```
 
@@ -794,7 +794,7 @@ ggsave("canada_population_4_04.png", mp, width = 10, height = 4)
 ![](canada_population_4_05.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Manitoba", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Manitoba", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_05.png", mp, width = 10, height = 4)
 ```
 
@@ -805,7 +805,7 @@ ggsave("canada_population_4_05.png", mp, width = 10, height = 4)
 ![](canada_population_4_06.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Ontario", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Ontario", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_06.png", mp, width = 10, height = 4)
 ```
 
@@ -816,7 +816,7 @@ ggsave("canada_population_4_06.png", mp, width = 10, height = 4)
 ![](canada_population_4_07.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Quebec", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Quebec", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_07.png", mp, width = 10, height = 4)
 ```
 
@@ -827,7 +827,7 @@ ggsave("canada_population_4_07.png", mp, width = 10, height = 4)
 ![](canada_population_4_08.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Newfoundland and Labrador", 
+mp <- gg_GenderRatio_years(myArea = "Newfoundland and Labrador", 
                      myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_08.png", mp, width = 10, height = 4)
 ```
@@ -839,18 +839,18 @@ ggsave("canada_population_4_08.png", mp, width = 10, height = 4)
 ![](canada_population_4_09.png)
 
 ```{r}
-mp <- gg_GenderRatio_plot(myArea = "Yukon", myYears = c(1971, 1995, 2024))
+mp <- gg_GenderRatio_years(myArea = "Yukon", myYears = c(1971, 1995, 2024))
 ggsave("canada_population_4_09.png", mp, width = 10, height = 4)
 ```
 
 ---
 
-# Gender Lines {.tabset .tabset-pills}
+# Gender Ratios by Age {.tabset .tabset-pills}
 
 ## Plotting Function
 
 ```{r class.source = "fold-show"}
-gg_GenderRatio_line <- function(myArea = "Saskatchewan") {
+gg_GenderRatio_ages <- function(myArea = "Saskatchewan") {
   # Prep data
   xx <- d2 %>% 
     filter(Area %in% myArea, 
@@ -875,24 +875,227 @@ gg_GenderRatio_line <- function(myArea = "Saskatchewan") {
 
 ---
 
-## Canada
+## Canada {.active}
 
 ![](canada_population_5_01.png)
 
 ```{r}
-mp <- gg_GenderRatio_line(myArea = "Canada")
+mp <- gg_GenderRatio_ages(myArea = "Canada")
 ggsave("canada_population_5_01.png", mp, width = 10, height = 8)
+```
+
+---
+
+## British Columbia
+
+![](canada_population_5_02.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "British Columbia")
+ggsave("canada_population_5_02.png", mp, width = 10, height = 8)
+```
+
+---
+
+## Alberta
+
+![](canada_population_5_03.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "Alberta")
+ggsave("canada_population_5_03.png", mp, width = 10, height = 8)
 ```
 
 ---
 
 ## Saskatchewan
 
-![](canada_population_5_02.png)
+![](canada_population_5_04.png)
 
 ```{r}
-mp <- gg_GenderRatio_line(myArea = "Saskatchewan")
-ggsave("canada_population_5_02.png", mp, width = 10, height = 8)
+mp <- gg_GenderRatio_ages(myArea = "Saskatchewan")
+ggsave("canada_population_5_04.png", mp, width = 10, height = 8)
+```
+
+---
+
+## Manitoba
+
+![](canada_population_5_05.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "Manitoba")
+ggsave("canada_population_5_05.png", mp, width = 10, height = 8)
+```
+
+---
+
+## Ontario
+
+![](canada_population_5_06.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "Ontario")
+ggsave("canada_population_5_06.png", mp, width = 10, height = 8)
+```
+
+---
+
+## Quebec
+
+![](canada_population_5_07.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "Quebec")
+ggsave("canada_population_5_07.png", mp, width = 10, height = 8)
+```
+
+---
+
+## Newfoundland and Labrador
+
+![](canada_population_5_08.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "Newfoundland and Labrador")
+ggsave("canada_population_5_08.png", mp, width = 10, height = 8)
+```
+
+---
+
+## Yukon
+
+![](canada_population_5_09.png)
+
+```{r}
+mp <- gg_GenderRatio_ages(myArea = "Yukon")
+ggsave("canada_population_5_09.png", mp, width = 10, height = 8)
+```
+
+---
+
+# Excess Males Under 35 {.tabset .tabset-pills}
+
+## Plotting Function
+
+```{r class.source = "fold-show"}
+gg_GenderRatio_under35 <- function(myArea = "Saskatchewan") {
+  # Prep data
+  xx <- d2 %>% 
+    filter(Area %in% myArea, 
+           Age %in% myAges[4:7], 
+           Gender %in% c("Men+", "Women+")) %>%
+    group_by(Year, Area, Gender) %>%
+    summarise(Value = sum(Value)) %>% 
+    ungroup() %>%
+    spread(Gender, Value) %>%
+    mutate(Value = `Men+` - `Women+`)
+  # Plot
+  ggplot(xx, aes(y = Value / 1000, x = Year)) +
+    geom_col(alpha = 0.7, fill = "steelblue") +
+    theme_agData() +
+    labs(title = "Canada - Excess Males ages 15 - 34",
+         subtitle = "Women+ - Men+", y = "Thousand People", 
+         x = NULL, caption = myCaption)
+}
+```
+
+## Canada {.active}
+
+![](canada_population_6_01.png)
+
+```{r}
+mp <- gg_GenderRatio_under35(myArea = "Canada")
+ggsave("canada_population_6_01.png", mp, width = 6, height = 4)
+```
+
+---
+
+## British Columbia
+
+![](canada_population_6_02.png)
+
+```{r}
+mp <- gg_GenderRatio_under35(myArea = "British Columbia")
+ggsave("canada_population_6_02.png", mp, width = 6, height = 4)
+```
+
+---
+
+## Alberta
+
+![](canada_population_6_03.png)
+
+```{r}
+mp <- gg_GenderRatio_under35(myArea = "Alberta")
+ggsave("canada_population_6_03.png", mp, width = 6, height = 4)
+```
+
+---
+
+## Saskatchewan
+
+![](canada_population_6_04.png)
+
+```{r}
+mp <- gg_GenderRatio_under35(myArea = "Saskatchewan")
+ggsave("canada_population_6_04.png", mp, width = 6, height = 4)
+```
+
+---
+
+## Manitoba
+
+![](canada_population_6_05.png)
+
+```{r}
+mp <- gg_GenderRatio_under35(myArea = "Manitoba")
+ggsave("canada_population_6_05.png", mp, width = 6, height = 4)
+```
+
+---
+
+## Ontario
+
+![](canada_population_6_06.png)
+
+```{r}
+mp <- gg_GenderRatio_years(myArea = "Ontario", myYears = c(1971, 1995, 2024))
+ggsave("canada_population_6_06.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Quebec
+
+![](canada_population_6_07.png)
+
+```{r}
+mp <- gg_GenderRatio_years(myArea = "Quebec", myYears = c(1971, 1995, 2024))
+ggsave("canada_population_6_07.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Newfoundland and Labrador
+
+![](canada_population_6_08.png)
+
+```{r}
+mp <- gg_GenderRatio_years(myArea = "Newfoundland and Labrador", 
+                     myYears = c(1971, 1995, 2024))
+ggsave("canada_population_6_08.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Yukon
+
+![](canada_population_6_09.png)
+
+```{r}
+mp <- gg_GenderRatio_years(myArea = "Yukon", myYears = c(1971, 1995, 2024))
+ggsave("canada_population_6_09.png", mp, width = 10, height = 4)
 ```
 
 ---
@@ -901,7 +1104,7 @@ ggsave("canada_population_5_02.png", mp, width = 10, height = 8)
 
 ## All Data
 
-![](canada_population_6_01.png)
+![](canada_population_7_01.png)
 
 ```{r}
 # Prep data
@@ -931,12 +1134,14 @@ mp2 <- ggplot(xx, aes(x = Year, y = Excess / 1000, fill = Gender)) +
   theme_agData(legend.position = "none") +
   labs(y = "Thousand People", x = NULL, caption = myCaption)
 mp <- ggarrange(mp1, mp2, ncol = 1, align = "v")
-ggsave("canada_population_6_01.png", mp, width = 8, height = 8)
+ggsave("canada_population_7_01.png", mp, width = 8, height = 8)
 ```
 
 ---
 
 ## > 2010
+
+![](canada_population_7_02.png)
 
 ```{r}
 # Prep data
@@ -976,133 +1181,7 @@ mp2 <- ggplot(xx, aes(x = Year, y = Excess / 1000, fill = Gender)) +
   theme_agData(legend.position = "none") +
   labs(y = "Thousand People", x = NULL, caption = myCaption)
 mp <- ggarrange(mp1, mp2, ncol = 1, align = "v")
-ggsave("canada_population_6_02.png", mp, width = 8, height = 8)
-```
-
----
-
-# Excess Young Males {.tabset .tabset-pills}
-
-## Plotting Function
-
-```{r class.source = "fold-show"}
-gg_ExcessMales_plot <- function(myArea = "Saskatchewan") {
-  # Prep data
-  xx <- d2 %>% 
-    filter(Area %in% myArea, 
-           Age %in% myAges[1:8], 
-           Gender %in% c("Men+", "Women+")) %>%
-    group_by(Year, Gender) %>%
-    summarise(Value = sum(Value)) %>%
-    ungroup() %>%
-    spread(Gender, Value) %>%
-    mutate(Percent = 100 * (`Men+` - `Women+`) / (`Men+` + `Women+`))
-  # Plot
-  ggplot(xx, aes(y = Percent, x = Year)) + 
-    geom_col(color = "black", fill = "steelblue", alpha = 0.7) +
-    theme_agData(legend.position = "bottom") +
-    labs(title = paste("Excess Males Under Age 40 in", myArea), 
-         x = NULL, caption = myCaption) 
-}
-```
-
----
-
-## Canada {.active}
-
-![](canada_population_6_01.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Canada")
-ggsave("canada_population_6_01.png", mp, width = 10, height = 4)
-```
-
----
-
-## British Columbia
-
-![](canada_population_6_02.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "British Columbia")
-ggsave("canada_population_6_02.png", mp, width = 10, height = 4)
-```
-
----
-
-## Alberta
-
-![](canada_population_6_03.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Alberta")
-ggsave("canada_population_6_03.png", mp, width = 10, height = 4)
-```
-
----
-
-## Saskatchewan
-
-![](canada_population_6_04.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Saskatchewan")
-ggsave("canada_population_6_04.png", mp, width = 10, height = 4)
-```
-
----
-
-## Manitoba
-
-![](canada_population_6_05.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Manitoba")
-ggsave("canada_population_6_05.png", mp, width = 10, height = 4)
-```
-
----
-
-## Ontario
-
-![](canada_population_6_06.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Ontario")
-ggsave("canada_population_6_06.png", mp, width = 10, height = 4)
-```
-
----
-
-## Quebec
-
-![](canada_population_6_07.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Quebec")
-ggsave("canada_population_6_07.png", mp, width = 10, height = 4)
-```
-
----
-
-## Newfoundland and Labrador
-
-![](canada_population_6_08.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Newfoundland and Labrador")
-ggsave("canada_population_6_08.png", mp, width = 10, height = 4)
-```
-
----
-
-## Yukon
-
-![](canada_population_6_09.png)
-
-```{r}
-mp <- gg_ExcessMales_plot(myArea = "Yukon")
-ggsave("canada_population_6_09.png", mp, width = 10, height = 4)
+ggsave("canada_population_7_02.png", mp, width = 8, height = 8)
 ```
 
 ---
@@ -1111,7 +1190,7 @@ ggsave("canada_population_6_09.png", mp, width = 10, height = 4)
 
 ## Men+ vs. Women+
 
-![](canada_population_7_01.png)
+![](canada_population_8_01.png)
 
 ```{r}
 # Prep data
@@ -1126,14 +1205,14 @@ mp <- ggplot(xx, aes(x = Year, y = Value / 1000000, color = Gender)) +
                axis.text.x = element_text(angle = 45, hjust = 1)) +
   labs(title = "Canadian Population Dynamics", 
        y = "Million People", x = NULL, caption = myCaption)
-ggsave("canada_population_7_01.png", mp, width = 12, height = 6)
+ggsave("canada_population_8_01.png", mp, width = 12, height = 6)
 ```
 
 ---
 
 ## Animation
 
-![](canada_population_gif_6_01.gif)
+![](canada_population_gif_8_01.gif)
 
 ```{r}
 xx <- d2 %>%
@@ -1148,7 +1227,7 @@ mp <- ggplot(xx, aes(x = Year, y = Value / 1000000, color = Gender, group = Gend
   labs(title = paste("Canadian Population Dynamics -", '{closest_state}')) +
   transition_states(Age, transition_length = 1, state_length = 1) +
   ease_aes('linear')
-anim_save("canada_population_gif_6_01.gif", mp, 
+anim_save("canada_population_gif_8_01.gif", mp, 
           nframes = 300, fps = 20, end_pause = 80, 
           width = 600, height = 400, res = 80, units = "px")
 ```
@@ -1159,7 +1238,7 @@ anim_save("canada_population_gif_6_01.gif", mp,
 
 ## Canada
 
-![](canada_population_8_01.png)
+![](canada_population_9_01.png)
 
 ```{r}
 # Prep data
@@ -1181,14 +1260,14 @@ mp <- ggplot(xx %>% filter(Area == "Canada", Group == "Young"),
   scale_y_continuous(minor_breaks = 70:100, limits = c(70,100)) +
   theme_agData(legend.position = "bottom") +
   labs(title = "Canada - Percent Of Population Under 65", x = NULL)
-ggsave("canada_population_8_01.png", mp, width = 6, height = 4)
+ggsave("canada_population_9_01.png", mp, width = 6, height = 4)
 ```
 
 ---
 
 ## Provinces 
 
-![](canada_population_8_02.png)
+![](canada_population_9_02.png)
 
 ```{r}
 # Plot
@@ -1200,14 +1279,14 @@ mp <-ggplot(xx %>% filter(Area != "Canada", Group == "Young"),
   scale_y_continuous(minor_breaks = 70:100, limits = c(70,100)) +
   theme_agData(legend.position = "bottom") +
   labs(title = "Canada - Percent Of Population Under 65", x = NULL)
-ggsave("canada_population_8_02.png", mp, width = 12, height = 6)
+ggsave("canada_population_9_02.png", mp, width = 12, height = 6)
 ```
 
 ---
 
 ## 2021
 
-![](canada_population_8_03.png)
+![](canada_population_9_03.png)
 
 ```{r}
 # Prep data
@@ -1219,7 +1298,7 @@ mp <- ggplot(xx, aes(x = Area, y = Percent, fill = Gender)) +
   theme_agData(legend.position = "bottom",
                axis.text.x = element_text(angle = 45, hjust = 1)) +
   labs(title = "Canada - Percent Of Population Under 65", x = NULL)
-ggsave("canada_population_8_03.png", mp, width = 6, height = 4)
+ggsave("canada_population_9_03.png", mp, width = 6, height = 4)
 ```
 
 ---

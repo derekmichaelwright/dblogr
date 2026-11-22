@@ -44,7 +44,8 @@ mp <- ggplot(gapminder %>% filter(year %in% c(1952, 1982, 2007)),
   scale_x_log10() +
   facet_wrap(. ~ year, ncol = 5) +
   theme_agData(legend.position = "none") +
-  labs(x = "GDP Per Capita ($1000)", y = "Life Expectancy", caption = myCaption)
+  labs(title = "Gapminder Data", x = "GDP Per Capita ($1000)", 
+       y = "Life Expectancy", caption = myCaption)
 ggsave("gapminder_01.png", mp, width = 6, height = 4)
 ```
 
@@ -67,7 +68,8 @@ mp <- ggplot(gapminder, aes(x = year, y = lifeExp, colour = country)) +
   facet_wrap(. ~ continent, ncol = 5) +
   theme_agData(legend.position = "none", 
                axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(x = NULL, y = "Life Expectancy", caption = myCaption)
+  labs(title = "Gapminder Data", x = NULL, 
+       y = "Life Expectancy", caption = myCaption)
 ggsave("gapminder_02.png", mp, width = 10, height = 5)
 ```
 
@@ -87,7 +89,8 @@ mp <- ggplot(gapminder, aes(x = year, y = gdpPercap / 1000, colour = country)) +
   facet_wrap(. ~ continent, ncol = 5) +
   theme_agData(legend.position = "none", 
                axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(x = NULL, y = "GDP Per Capita ($1000)", caption = myCaption)
+  labs(title = "Gapminder Data", x = NULL, 
+       y = "GDP Per Capita ($1000)", caption = myCaption)
 ggsave("gapminder_03.png", mp, width = 10, height = 5)
 ```
 
@@ -109,8 +112,8 @@ mp <- ggplot(gapminder, aes(x = gdpPercap / 1000, y = lifeExp,
   scale_x_log10() +
   facet_wrap(. ~ continent, ncol = 5) +
   theme_agData() +
-  labs(title = 'Year: {frame_time}', caption = myCaption,
-       y = 'Life Expectancy', x = 'GDP Per Capita ($1000)') +
+  labs(title = "Gapminder Data", subtitle = 'Year: {frame_time}', 
+       y = 'Life Expectancy', x = 'GDP Per Capita ($1000)', caption = myCaption) +
   transition_time(year)
 anim_save("gapminder_gif_01.gif", mp, 
           nframes = 300, fps = 20, end_pause = 60, 
@@ -136,8 +139,8 @@ mp <- ggplot(xx, aes(x = country, y = gdpPercap / 1000,
   scale_y_log10() +
   theme_agData(axis.text.x = element_blank(),
                axis.ticks.x = element_blank()) +
-  labs(title = 'Year: {frame_time}', caption = myCaption,
-       x = NULL, y = 'GDP Per Capita ($1000)') +
+  labs(title = "Gapminder Data", subtitle = 'Year: {frame_time}', 
+       x = NULL, y = 'GDP Per Capita ($1000)', caption = myCaption) +
   transition_time(year)
 anim_save("gapminder_gif_02.gif", mp, 
           nframes = 300, fps = 20, end_pause = 60, 
@@ -163,8 +166,8 @@ mp <- ggplot(xx, aes(x = country, y = lifeExp,
   scale_y_log10() +
   theme_agData(axis.text.x = element_blank(),
                axis.ticks.x = element_blank()) +
-  labs(title = 'Year: {frame_time}', caption = myCaption,
-       x = NULL, y = 'Life Expectancy') +
+  labs(title = "Gapminder Data", subtitle = 'Year: {frame_time}',
+       x = NULL, y = 'Life Expectancy', caption = myCaption) +
   transition_time(year)
 anim_save("gapminder_gif_03.gif", mp, 
           nframes = 300, fps = 20, end_pause = 60, 
@@ -187,8 +190,8 @@ gg_gapminder1 <- function(x, myTitle = NULL) {
     scale_size(range = c(2, 12)) +
     scale_x_log10() +
     theme_agData(legend.position = "none") +
-    labs(title = myTitle, subtitle = "Year: {frame_time}", caption = myCaption,
-         y = "Life Expectancy", x = "GDP Per Capita ($1000)") +
+    labs(title = "Gapminder Data", subtitle = "Year: {frame_time}",
+         y = "Life Expectancy", x = "GDP Per Capita ($1000)", caption = myCaption) +
     transition_time(year)
 }
 ```
@@ -304,8 +307,8 @@ gg_gapminder2 <- function(mycountries) {
     scale_colour_manual(values = country_colors) +
     scale_x_log10() +
     theme_agData(legend.position = "bottom") +
-    labs(title = "Year: {frame_along}", caption = myCaption,
-         y = "Life Expectancy", x = "GDP Per Capita ($1000)") +
+    labs(title = "Gapminder Data", subtitle = "Year: {frame_along}",
+         y = "Life Expectancy", x = "GDP Per Capita ($1000)", caption = myCaption) +
     transition_reveal(year)
 }
 ```
@@ -373,7 +376,7 @@ mp <- ggplot(xx, aes(x = year, y = country, fill = lifeExp)) +
                        colors = myColors) +
   theme_agData(legend.position = "bottom", 
                bgFill = "white") +
-  labs(x = NULL, y = NULL, caption = myCaption)
+  labs(title = "Gapminder Data", x = NULL, y = NULL, caption = myCaption)
 ggsave("gapminder_04.png", mp, width = 6, height = 10)
 ```
 

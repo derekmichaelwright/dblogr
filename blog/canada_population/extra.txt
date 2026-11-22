@@ -1,0 +1,123 @@
+# Excess Young Males {.tabset .tabset-pills}
+
+## Plotting Function
+
+```{r class.source = "fold-show"}
+gg_ExcessMales_plot <- function(myArea = "Saskatchewan") {
+  # Prep data
+  xx <- d2 %>% 
+    filter(Area %in% myArea, 
+           Age %in% myAges[1:8], 
+           Gender %in% c("Men+", "Women+")) %>%
+    group_by(Year, Gender) %>%
+    summarise(Value = sum(Value)) %>%
+    ungroup() %>%
+    spread(Gender, Value) %>%
+    mutate(Percent = 100 * (`Men+` - `Women+`) / (`Men+` + `Women+`))
+  # Plot
+  ggplot(xx, aes(y = Percent, x = Year)) + 
+    geom_col(color = "black", fill = "steelblue", alpha = 0.7) +
+    theme_agData(legend.position = "bottom") +
+    labs(title = paste("Excess Males Under Age 40 in", myArea), 
+         x = NULL, caption = myCaption) 
+}
+```
+
+---
+
+## Canada {.active}
+
+![](canada_population_6_01.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Canada")
+ggsave("canada_population_6_01.png", mp, width = 10, height = 4)
+```
+
+---
+
+## British Columbia
+
+![](canada_population_6_02.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "British Columbia")
+ggsave("canada_population_6_02.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Alberta
+
+![](canada_population_6_03.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Alberta")
+ggsave("canada_population_6_03.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Saskatchewan
+
+![](canada_population_6_04.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Saskatchewan")
+ggsave("canada_population_6_04.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Manitoba
+
+![](canada_population_6_05.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Manitoba")
+ggsave("canada_population_6_05.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Ontario
+
+![](canada_population_6_06.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Ontario")
+ggsave("canada_population_6_06.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Quebec
+
+![](canada_population_6_07.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Quebec")
+ggsave("canada_population_6_07.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Newfoundland and Labrador
+
+![](canada_population_6_08.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Newfoundland and Labrador")
+ggsave("canada_population_6_08.png", mp, width = 10, height = 4)
+```
+
+---
+
+## Yukon
+
+![](canada_population_6_09.png)
+
+```{r}
+mp <- gg_ExcessMales_plot(myArea = "Yukon")
+ggsave("canada_population_6_09.png", mp, width = 10, height = 4)
+```

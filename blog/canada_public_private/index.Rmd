@@ -304,7 +304,7 @@ ggsave("canada_public_private_3_03.png", mp, width = 7, height = 5)
 xx <- d2 %>% filter(Area == "Canada", Sex == "Both sexes")
 # Plot
 mp <- ggplot(xx, aes(x = Year, y = Percent, fill = Measurement)) +
-  geom_col(color = "black", alpha = 0.7) +
+  geom_col(alpha = 0.8) +
   scale_fill_manual(name = NULL, values = myCs_Sector) +
   theme_agData(legend.position = "bottom") +
   labs(title = "Employment in Canada", x = NULL, caption = myCaption)
@@ -322,7 +322,7 @@ ggsave("canada_public_private_4_01.png", mp, width = 6, height = 4)
 xx <- d2 %>% filter(Area == "Canada", Sex != "Both sexes")
 # Plot
 mp <- ggplot(xx, aes(x = Year, y = Percent, fill = Measurement)) +
-  geom_col(color = "black", alpha = 0.7) +
+  geom_col(alpha = 0.8) +
   facet_grid(. ~ Sex) +
   scale_fill_manual(name = NULL, values = myCs_Sector) +
   theme_agData(legend.position = "bottom") +
@@ -341,7 +341,7 @@ ggsave("canada_public_private_4_02.png", mp, width = 8, height = 4)
 xx <- d2 %>% filter(Area != "Canada", Sex == "Both sexes")
 # Plot
 mp <- ggplot(xx, aes(x = Year, y = Percent, fill = Measurement)) +
-  geom_col(color = "black", alpha = 0.7, lwd = 0.1) +
+  geom_col(alpha = 0.8) +
   facet_wrap(Area ~ ., ncol = 5) +
   scale_fill_manual(name = NULL, values = myCs_Sector) +
   theme_agData(legend.position = "bottom",

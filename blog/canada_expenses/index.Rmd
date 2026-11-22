@@ -33,14 +33,6 @@ myCaption <- "Data: Fraser Institute<br>derekmichaelwright.github.io/dblogr/blog
 d1 <- read_xlsx("data_canada_expenses.xlsx", "Expenses") %>%
   mutate(Other = Income - Tax - Shelter - Food - Clothing)
 d2 <- read_xlsx("data_canada_expenses.xlsx", "Inflation Adjusted")
-# Percent increase function
-percentIncrease <- function(xx, myTrait = "Food", baseYear = 1961) {
-  baseValue <- xx %>% filter(Year == baseYear) %>% pull(get(myTrait))
-  xx %>% 
-    mutate(Value = 100 * (get(myTrait) - baseValue) / baseValue) %>%
-    pull(Value) %>% 
-    round(1)
-}
 ```
 
 ---
@@ -61,6 +53,7 @@ xx <- d1 %>% select(-Income) %>%
 # Plot
 mp <- ggplot(xx, aes(x = Year, y = Value, color = Item)) +
   geom_line(size = 1, alpha = 0.7) +
+  geom_point(size = 0.5) +
   scale_color_manual(name = NULL, values = rev(myColors)) +
   theme_agData() +
   labs(title = "Canada - Taxes vs. Expenses", 
@@ -82,8 +75,7 @@ xx <- d1 %>% gather(Item, Value, 3:7) %>%
   mutate(Item = factor(Item, levels = myItems))
 # Plot
 mp <- ggplot(xx, aes(x = Year, y = Value, fill = Item)) +
-  geom_area(alpha = 0.3) +
-  geom_col(alpha = 0.7) +
+  geom_area(alpha = 0.7) +
   scale_fill_manual(name = NULL, values = myColors) +
   theme_agData() +
   labs(title = "Canada - Taxes vs. Expenses",
@@ -144,8 +136,7 @@ xx <- d1 %>%
   mutate(Item = factor(Item, levels = myItems))
 # Plot
 mp <- ggplot(xx, aes(x = Year, y = Value, fill = Item)) +
-  geom_area(alpha = 0.3) +
-  geom_col(alpha = 0.7) +
+  geom_area(alpha = 0.7) +
   scale_fill_manual(name = NULL, values = myColors) +
   theme_agData() +
   labs(title = "Canada - Taxes vs. Expenses",
@@ -155,39 +146,79 @@ ggsave("canada_expenses_05.png", mp, width = 6, height = 4)
 
 ---
 
-## 2024
+# Percent Increase {.tabset .tabset-pills}
+
+## Plotting Function
+
+```{r class.source = "fold-show"}
+# Prep data
+# Percent increase function
+percentIncrease <- function(xx, myTrait = "Food", baseYear = 1961) {
+  baseValue <- xx %>% filter(Year == baseYear) %>% pull(get(myTrait))
+  xx %>% 
+    mutate(Value = 100 * (get(myTrait) - baseValue) / baseValue) %>%
+    pull(Value) %>% 
+    round(1)
+}
+gg_percentIncrease <- function(xx, baseYear = 1961) {
+  myColors <- c("darkblue", "darkred", "darkorange", "purple4", "steelblue", "darkgreen")
+  myItems <- c("Income", "Tax", "Other", "Clothing", "Shelter", "Food")
+  xx <- d1 %>% 
+    mutate(Income   = percentIncrease(d1, myTrait = "Income", baseYear = baseYear),
+           Tax      = percentIncrease(d1, myTrait = "Tax", baseYear = baseYear),
+           Food     = percentIncrease(d1, myTrait = "Food", baseYear = baseYear),
+           Clothing = percentIncrease(d1, myTrait = "Clothing", baseYear = baseYear),
+           Shelter  = percentIncrease(d1, myTrait = "Shelter", baseYear = baseYear),
+           Other      = percentIncrease(d1, myTrait = "Other", baseYear = baseYear) ) %>%
+    filter(Year >= baseYear) %>%
+    gather(Item, Value, 2:7) %>%
+    mutate(Item = factor(Item, levels = myItems),
+           Group = mv(Item, myItems[4:6], rep("Essentials",3)),
+           Group = factor(Group, levels = c("Income", "Tax", "Essentials", "Other")))
+  # Plot
+  mp1 <- ggplot(xx, aes(x = Year, y = Value, color = Item)) +
+    geom_line(alpha = 0.7) +
+    scale_color_manual(name = NULL, values = myColors) +
+    theme_agData() +
+    labs(title = "Canada", subtitle = paste("Increase in Income & Expenses (", baseYear, "- 2024)"),
+         y = paste("Percent Increase (", baseYear, "- 2024)"), x = NULL)
+  mp2 <- ggplot(xx %>% filter(Year == 2024), aes(x = "", y = Value, fill = Item)) +
+    geom_col(alpha = 0.7, color = "black") +
+    scale_fill_manual(name = NULL, values = myColors) +
+    facet_grid(. ~ Group, space = "free_x", scales = "free_x") +
+    theme_agData() +
+    labs(y = paste("Percent Increase (", baseYear, "- 2024)"), 
+         x = NULL, caption = myCaption)
+  #
+  ggarrange(mp1,mp2, ncol = 1)
+}
+```
+
+## Since 1961 {.active}
 
 ![](canada_expenses_06.png)
 
 ```{r}
-# Prep data
-myColors <- c("darkblue", "darkred", "darkorange", "purple4", "steelblue", "darkgreen")
-myItems <- c("Income", "Tax", "Other", "Clothing", "Shelter", "Food")
-xx <- d1 %>% 
-  mutate(Income   = percentIncrease(d1, "Income"),
-         Tax      = percentIncrease(d1, "Tax"),
-         Food     = percentIncrease(d1, "Food"),
-         Clothing = percentIncrease(d1, "Clothing"),
-         Shelter  = percentIncrease(d1, "Shelter"),
-         Other      = percentIncrease(d1, "Other") ) %>%
-  filter(Year == 2024) %>%
-  gather(Item, Value, 2:7) %>%
-  mutate(Item = factor(Item, levels = myItems))
-# Plot
-mp <- ggplot(xx, aes(x = Item, y = Value, fill = Item)) +
-  geom_col(alpha = 0.7, color = "black") +
-  scale_fill_manual(name = NULL, values = myColors) +
-  theme_agData() +
-  labs(title = "Canada - Taxes vs. Expenses",
-       y = "Percent of Income", x = NULL,caption = myCaption)
-ggsave("canada_expenses_06.png", mp, width = 6, height = 4)
+mp <- gg_percentIncrease(xx, baseYear = 1961)
+ggsave("canada_expenses_06.png", mp, width = 6, height = 8)
+```
+
+---
+
+## Since 2000
+
+![](canada_expenses_07.png)
+
+```{r}
+mp <- gg_percentIncrease(xx, baseYear = 2000)
+ggsave("canada_expenses_07.png", mp, width = 6, height = 8)
 ```
 
 ---
 
 # Inflation Adjusted Tax Bill
 
-![](canada_expenses_07.png)
+![](canada_expenses_08.png)
 
 ```{r}
 # Prep data
@@ -207,7 +238,7 @@ mp <- ggplot(xx, aes(x = Year, y = Percent)) +
   theme_agData() +
   labs(title = "Canada - Inflation Adjusted Tax Bill", 
        y = "Percent Increase", x = NULL, caption = myCaption)
-ggsave("canada_expenses_07.png", mp, width = 6, height = 4)
+ggsave("canada_expenses_08.png", mp, width = 6, height = 4)
 ```
 
 ---
